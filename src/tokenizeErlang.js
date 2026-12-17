@@ -48,20 +48,15 @@ export const TokenMap = {
 
 const RE_WHITESPACE = /^\s+/
 const RE_COMMENT = /^%.*/
-const RE_CONTROL_KEYWORD =
-  /^(?:after|begin|case|catch|cond|else|end|fun|if|let|maybe|of|receive|try|when)\b/
-const RE_KEYWORD =
-  /^(?:and|andalso|band|bnot|bor|bsl|bsr|bxor|div|not|or|orelse|rem|xor)\b/
+const RE_CONTROL_KEYWORD = /^(?:after|begin|case|catch|cond|else|end|fun|if|let|maybe|of|receive|try|when)\b/
+const RE_KEYWORD = /^(?:and|andalso|band|bnot|bor|bsl|bsr|bxor|div|not|or|orelse|rem|xor)\b/
 const RE_MACRO = /^\?(?:[a-zA-Z_][a-zA-Z\d_@]*|'(?:\\.|[^'\\])*')/
-const RE_NUMBER =
-  /^(?:\d+#[\da-zA-Z]+(?:#[\da-zA-Z]+)?|\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?(?:[eE][+-]?\d+(?:_\d+)*)?)/
+const RE_NUMBER = /^(?:\d+#[\da-zA-Z]+(?:#[\da-zA-Z]+)?|\d+(?:_\d+)*(?:\.\d+(?:_\d+)*)?(?:[eE][+-]?\d+(?:_\d+)*)?)/
 const RE_VARIABLE = /^[A-Z_][a-zA-Z\d_@]*/
 const RE_ATOM = /^[a-z][a-zA-Z\d_@]*/
-const RE_CHARACTER =
-  /^\$(?:\\(?:[0-7]{1,3}|x\{[\da-fA-F]+\}|x[\da-fA-F]{2}|.)|.)/u
+const RE_CHARACTER = /^\$(?:\\(?:[0-7]{1,3}|x\{[\da-fA-F]+\}|x[\da-fA-F]{2}|.)|.)/u
 const RE_CONTROL_OPERATOR = /^(?:->|<-)/
-const RE_PUNCTUATION =
-  /^(?:=:=|=\/=|<<|>>|\+\+|--|==|\/=|=<|>=|:=|=>|::|\|\||[()[\]{},.;:+\-*\/=<>!#|&^~])/
+const RE_PUNCTUATION = /^(?:=:=|=\/=|<<|>>|\+\+|--|==|\/=|=<|>=|:=|=>|::|\|\||[()[\]{},.;:+\-*\/=<>!#|&^~])/
 const RE_STRING_CONTENT = /^(?:\\.|[^"\\])+/u
 const RE_QUOTED_ATOM_CONTENT = /^(?:\\.|[^'\\])+/u
 const RE_UNKNOWN = /^./u
@@ -133,10 +128,7 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_ATOM))) {
           const nextCharacter = getNextCharacter(line, index + next[0].length)
           if (isAttributeName(line, index)) {
-            token =
-              next[0] === 'module' || next[0] === 'export'
-                ? TokenType.KeywordImport
-                : TokenType.Keyword
+            token = next[0] === 'module' || next[0] === 'export' ? TokenType.KeywordImport : TokenType.Keyword
           } else if (nextCharacter === '(' || nextCharacter === '/') {
             token = TokenType.Function
           } else {
